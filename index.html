@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page">
+        <div class="login-container">
+            <div class="card login-card">
+                <div class="card__body">
+                    <h2>ERP Student Management System</h2>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-control" id="loginUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                    </form>
+                    <div class="login-footer">
+                        <p>Test Credentials:</p>
+                        <p><strong>Student:</strong> fedf13 / student123</p>
+                        <p><strong>Teacher:</strong> teacher1 / teacher123</p>
+                        <p><strong>Admin:</strong> admin1 / admin123</p>
+                        <p><strong>Administrator:</strong> administrator1 / admin123</p>
+                        <p>Don't have an account? <a href="#" id="showRegister">Register here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Page -->
+    <div id="registerPage" class="page hidden">
+        <div class="login-container">
+            <div class="card login-card">
+                <div class="card__body">
+                    <h2>Register New Account</h2>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="registerName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Username</label>
+                            <input type="text" class="form-control" id="registerUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="registerPassword" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Role</label>
+                            <select class="form-control" id="registerRole" required>
+                                <option value="">Select Role</option>
+                                <option value="student">Student</option>
+                                <option value="teacher">Teacher</option>
+                                <option value="admin">Admin</option>
+                                <option value="administrator">Administrator</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width">Register</button>
+                    </form>
+                    <div class="login-footer">
+                        <p>Already have an account? <a href="#" id="showLogin">Login here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="page dashboard hidden">
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h3>Student Dashboard</h3>
+            </div>
+            <div class="navbar-actions">
+                <span id="studentWelcome" class="welcome-text"></span>
+                <button class="btn btn--outline btn--sm" id="logoutBtn">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <div class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link active" data-section="academic-records">Academic Records</a></li>
+                    <li><a href="#" class="nav-link" data-section="attendance-records">Attendance Records</a></li>
+                    <li><a href="#" class="nav-link" data-section="student-profile">Student Profile</a></li>
+                </ul>
+            </div>
+
+            <div class="main-content">
+                <!-- Academic Records Section -->
+                <div id="academic-records" class="content-section active">
+                    <h3>Academic Records</h3>
+                    <div class="card">
+                        <div class="card__body">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Course</th>
+                                        <th>Credits</th>
+                                        <th>Grade</th>
+                                        <th>Semester</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="academicRecordsTable">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Records Section -->
+                <div id="attendance-records" class="content-section">
+                    <h3>Attendance Records</h3>
+                    <div class="card">
+                        <div class="card__body">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Subject</th>
+                                        <th>Required Attendance (%)</th>
+                                        <th>Current Attendance (%)</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendanceRecordsTable">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Profile Section -->
+                <div id="student-profile" class="content-section">
+                    <h3>Student Profile</h3>
+                    <div class="card">
+                        <div class="card__body">
+                            <div class="profile-container" id="studentProfileContainer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Dashboard -->
+    <div id="teacherDashboard" class="page dashboard hidden">
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h3>Teacher Dashboard</h3>
+            </div>
+            <div class="navbar-actions">
+                <span id="teacherWelcome" class="welcome-text"></span>
+                <button class="btn btn--outline btn--sm" id="teacherLogoutBtn">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <div class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link active" data-section="student-grading">Student Grading</a></li>
+                    <li><a href="#" class="nav-link" data-section="class-schedule">Class Schedule</a></li>
+                    <li><a href="#" class="nav-link" data-section="manage-students">Manage Students</a></li>
+                </ul>
+            </div>
+
+            <div class="main-content">
+                <!-- Student Grading Section -->
+                <div id="student-grading" class="content-section active">
+                    <h3>Student Grading Category</h3>
+                    <div class="grading-subjects">
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Mathematics</h4>
+                                <p>Advanced Mathematics and Calculus</p>
+                                <button class="btn btn--primary btn--sm view-details-btn" data-subject="maths">View Details</button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>FEDF</h4>
+                                <p>Fundamentals of Engineering Design and Function</p>
+                                <button class="btn btn--primary btn--sm view-details-btn" data-subject="fedf">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Class Schedule Section -->
+                <div id="class-schedule" class="content-section">
+                    <h3>Class Schedule</h3>
+                    <div class="card">
+                        <div class="card__body">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Period</th>
+                                        <th>Time</th>
+                                        <th>Room</th>
+                                        <th>Subject</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="classScheduleTable">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manage Students Section -->
+                <div id="manage-students" class="content-section">
+                    <h3>Manage Students</h3>
+                    <div class="card">
+                        <div class="card__body">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Student Name</th>
+                                        <th>Student ID</th>
+                                        <th>Program</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="manageStudentsTable">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="page dashboard hidden">
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <h3>Admin Dashboard</h3>
+            </div>
+            <div class="navbar-actions">
+                <span id="adminWelcome" class="welcome-text"></span>
+                <button class="btn btn--outline btn--sm" id="adminLogoutBtn">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <div class="sidebar">
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link active" data-section="erp-settings">ERP Settings</a></li>
+                    <li><a href="#" class="nav-link" data-section="role-management">Role Management</a></li>
+                </ul>
+            </div>
+
+            <div class="main-content">
+                <!-- ERP Settings Section -->
+                <div id="erp-settings" class="content-section active">
+                    <h3>ERP Settings</h3>
+                    
+                    <div class="card">
+                        <div class="card__header">
+                            <h4>ERP Configuration</h4>
+                        </div>
+                        <div class="card__body">
+                            <div class="form-group">
+                                <label class="form-label">Academic Year</label>
+                                <input type="text" class="form-control" id="academicYearInput" value="2024-2025">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Current Semester</label>
+                                <select class="form-control" id="currentSemesterSelect">
+                                    <option value="Even Sem 2025">Even Sem 2025</option>
+                                    <option value="Odd Sem 2024">Odd Sem 2024</option>
+                                    <option value="Summer">Summer</option>
+                                </select>
+                            </div>
+                            <button class="btn btn--primary" id="saveERPSettings">Save Settings</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Role Management Section -->
+                <div id="role-management" class="content-section">
+                    <h3>Role Management</h3>
+                    <div class="roles-container">
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Student</h4>
+                                <p>Student role with access to academic records and attendance</p>
+                                <button class="btn btn--secondary btn--sm view-users-btn" data-role="student">View Users</button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Teacher</h4>
+                                <p>Teacher role with access to grading and student management</p>
+                                <button class="btn btn--secondary btn--sm view-users-btn" data-role="teacher">View Users</button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Admin</h4>
+                                <p>Admin role with system configuration access</p>
+                                <button class="btn btn--secondary btn--sm view-users-btn" data-role="admin">View Users</button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h4>Administrator</h4>
+                                <p>Full system administrator with all privileges</p>
+                                <button class="btn btn--secondary btn--sm view-users-btn" data-role="administrator">View Users</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Grading Details Modal -->
+    <div id="gradingModal" class="modal hidden">
+        <div class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 id="gradingModalTitle">Subject Details</h4>
+                    <button class="modal-close" id="closeGradingModal">&times;</button>
+                </div>
+                <div class="modal-body" id="gradingModalBody">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Profile Modal -->
+    <div id="studentProfileModal" class="modal hidden">
+        <div class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Student Profile</h4>
+                    <button class="modal-close" id="closeStudentProfileModal">&times;</button>
+                </div>
+                <div class="modal-body" id="studentProfileModalBody">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Role Users Modal -->
+    <div id="roleUsersModal" class="modal hidden">
+        <div class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 id="roleUsersModalTitle">Role Users</h4>
+                    <button class="modal-close" id="closeRoleUsersModal">&times;</button>
+                </div>
+                <div class="modal-body" id="roleUsersModalBody">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification hidden">
+        <div class="notification-content">
+            <span id="notificationMessage"></span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
